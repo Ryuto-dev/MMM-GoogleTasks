@@ -1,0 +1,19 @@
+# --- 認証情報（絶対にコミットしない） ---
+credentials.json
+client_secret*.json
+tokens.json
+tokens.*.json
+*.tokens.json
+.env
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,15 @@
+{
+  "LOADING": "タスクを読み込み中…",
+  "NO_TASKS": "やることはありません",
+  "UNTITLED_LIST": "（名称未設定のリスト）",
+
+  "TODAY": "今日",
+  "TOMORROW": "明日",
+  "OVERDUE_DAYS": "{days}日遅れ",
+
+  "REAUTH_REQUIRED": "Googleタスクの再認証が必要です",
+  "REAUTH_HINT": "MagicMirror のサーバーで <code>node setup/get-token.js</code> を実行してください。",
+
+  "STALE_DATA": "最終更新: {time}",
+  "ERROR_PREFIX": "取得エラー:"
+}

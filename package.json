@@ -1,0 +1,26 @@
+{
+  "name": "mmm-googletasks",
+  "version": "1.0.0",
+  "description": "MagicMirror² module that displays tasks from Google Tasks (read-only).",
+  "main": "MMM-GoogleTasks.js",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "get-token": "node setup/get-token.js",
+    "list-tasklists": "node setup/list-tasklists.js",
+    "test": "node --test",
+    "lint": "node --check MMM-GoogleTasks.js && node --check node_helper.js && node --check lib/tasks-util.js && node --check lib/token-store.js && node --check lib/google-client.js && node --check setup/get-token.js && node --check setup/list-tasklists.js"
+  },
+  "keywords": [
+    "MagicMirror",
+    "MagicMirror2",
+    "google-tasks",
+    "todo"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  }
+}
