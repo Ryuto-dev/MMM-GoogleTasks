@@ -1,0 +1,15 @@
+{
+  "LOADING": "Loading tasks…",
+  "NO_TASKS": "Nothing to do",
+  "UNTITLED_LIST": "(untitled list)",
+
+  "TODAY": "Today",
+  "TOMORROW": "Tomorrow",
+  "OVERDUE_DAYS": "{days}d overdue",
+
+  "REAUTH_REQUIRED": "Google Tasks needs to be re-authorized",
+  "REAUTH_HINT": "Run <code>node setup/get-token.js</code> on the MagicMirror server.",
+
+  "STALE_DATA": "Last updated: {time}",
+  "ERROR_PREFIX": "Fetch error:"
+}

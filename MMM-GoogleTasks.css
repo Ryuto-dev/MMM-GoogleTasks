@@ -1,0 +1,206 @@
+/* MMM-GoogleTasks - MMM-GoogleTasks.css
+ *
+ * MagicMirror の標準クラス（bright / dimmed / small / xsmall 等）を
+ * 極力活用し、テーマの一貫性を崩さないよう最小限の指定に留める。
+ */
+
+.mmm-googletasks {
+  max-width: 400px;
+}
+
+/* ------------------------------------------------------------------ *
+ * タスク一覧テーブル
+ * ------------------------------------------------------------------ */
+
+.mmm-googletasks .mmm-googletasks-table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  line-height: 1.35;
+}
+
+.mmm-googletasks .mmm-googletasks-task td {
+  padding: 2px 0;
+  vertical-align: top;
+}
+
+/* --- チェックボックス列 --- */
+.mmm-googletasks .mmm-googletasks-icon-cell {
+  width: 1.2em;
+  padding-right: 6px !important;
+  text-align: left;
+}
+
+.mmm-googletasks .mmm-googletasks-icon {
+  font-size: 0.9em;
+  opacity: 0.6;
+}
+
+/* --- タイトル列 --- */
+.mmm-googletasks .mmm-googletasks-title-cell {
+  /* 長いタイトルがあっても期限列を押し出さないようにする */
+  width: 100%;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.mmm-googletasks .mmm-googletasks-title {
+  color: #fff;
+}
+
+/* サブタスクのインデント */
+.mmm-googletasks .mmm-googletasks-subtask {
+  padding-left: 1.2em;
+}
+
+.mmm-googletasks .mmm-googletasks-subtask .mmm-googletasks-title::before {
+  content: "\21B3"; /* ↳ */
+  display: inline-block;
+  margin-right: 4px;
+  opacity: 0.45;
+}
+
+/* --- メモ --- */
+.mmm-googletasks .mmm-googletasks-notes {
+  margin-top: 1px;
+  line-height: 1.2;
+}
+
+/* --- 期限列 --- */
+.mmm-googletasks .mmm-googletasks-due-cell {
+  padding-left: 8px !important;
+  text-align: right;
+  white-space: nowrap;
+  color: #999;
+}
+
+/* ------------------------------------------------------------------ *
+ * 強調表示（仕様 6.3）
+ * ------------------------------------------------------------------ */
+
+/* 今日が期限：注意色 */
+.mmm-googletasks .mmm-googletasks-today .mmm-googletasks-title,
+.mmm-googletasks .mmm-googletasks-today .mmm-googletasks-due-cell {
+  color: #ffd351;
+  font-weight: 500;
+}
+
+.mmm-googletasks .mmm-googletasks-today .mmm-googletasks-icon {
+  color: #ffd351;
+  opacity: 0.9;
+}
+
+/* 期限切れ：さらに強い警告色 */
+.mmm-googletasks .mmm-googletasks-overdue .mmm-googletasks-title,
+.mmm-googletasks .mmm-googletasks-overdue .mmm-googletasks-due-cell {
+  color: #ff6b6b;
+  font-weight: 700;
+}
+
+.mmm-googletasks .mmm-googletasks-overdue .mmm-googletasks-icon {
+  color: #ff6b6b;
+  opacity: 1;
+}
+
+/* 完了済み：打ち消し線 */
+.mmm-googletasks .mmm-googletasks-completed .mmm-googletasks-title {
+  color: #999;
+  text-decoration: line-through;
+}
+
+.mmm-googletasks .mmm-googletasks-completed .mmm-googletasks-icon {
+  opacity: 0.4;
+}
+
+/* ------------------------------------------------------------------ *
+ * タスクリスト見出し
+ * ------------------------------------------------------------------ */
+
+.mmm-googletasks .mmm-googletasks-listheader-cell {
+  padding-top: 8px !important;
+  padding-bottom: 2px !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mmm-googletasks .mmm-googletasks-listheader:first-child .mmm-googletasks-listheader-cell {
+  padding-top: 0 !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * 1行省略（notes / wrapTitle: false）
+ * ------------------------------------------------------------------ */
+
+.mmm-googletasks .mmm-googletasks-ellipsis {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ *
+ * 再認証要求バナー（仕様 8章）
+ * ------------------------------------------------------------------ */
+
+.mmm-googletasks .mmm-googletasks-reauth-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  text-align: left;
+  border: 1px solid rgba(255, 107, 107, 0.55);
+  border-left: 3px solid #ff6b6b;
+  border-radius: 3px;
+  background-color: rgba(255, 107, 107, 0.1);
+}
+
+.mmm-googletasks .mmm-googletasks-reauth-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 1.1em;
+  color: #ff6b6b;
+}
+
+.mmm-googletasks .mmm-googletasks-reauth-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mmm-googletasks .mmm-googletasks-reauth-title {
+  font-size: 0.85em;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.mmm-googletasks .mmm-googletasks-reauth-hint,
+.mmm-googletasks .mmm-googletasks-reauth-detail {
+  margin-top: 3px;
+  line-height: 1.25;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* 再認証待ちの間、併記される旧データは薄く表示して
+   「最新ではない」ことを視覚的に示す */
+.mmm-googletasks .mmm-googletasks-outdated {
+  opacity: 0.45;
+}
+
+/* ------------------------------------------------------------------ *
+ * 一過性エラー時の注記
+ * ------------------------------------------------------------------ */
+
+.mmm-googletasks .mmm-googletasks-stale {
+  margin-top: 6px;
+  text-align: right;
+  font-style: italic;
+}
+
+.mmm-googletasks .mmm-googletasks-error {
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
