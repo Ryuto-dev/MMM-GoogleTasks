@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "description": "MagicMirror² module that displays tasks from Google Tasks (read-only).",
   "main": "MMM-GoogleTasks.js",
-  "private": true,
   "engines": {
     "node": ">=20"
   },
@@ -16,10 +15,22 @@
   "keywords": [
     "MagicMirror",
     "MagicMirror2",
+    "magicmirror-module",
     "google-tasks",
+    "google",
+    "tasks",
     "todo"
   ],
+  "author": "Ryuto-dev",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ryuto-dev/MMM-GoogleTasks.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ryuto-dev/MMM-GoogleTasks/issues"
+  },
+  "homepage": "https://github.com/Ryuto-dev/MMM-GoogleTasks#readme",
   "dependencies": {
     "googleapis": "^144.0.0"
   }
